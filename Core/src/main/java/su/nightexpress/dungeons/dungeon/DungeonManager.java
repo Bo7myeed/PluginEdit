@@ -135,6 +135,7 @@ public class DungeonManager extends AbstractManager<DungeonPlugin> {
         this.browseMenu.open(player);
     }
 
+    // تم التعديل هنا لإلغاء نافذة التأكيد وجعل الدخول مباشر
     public void prepareForInstance(@NotNull Player player, @NotNull DungeonInstance dungeon) {
         if (!dungeon.isActive()) {
             dungeon.sendMessage(player, Lang.DUNGEON_ENTER_ERROR_INACTIVE, replacer -> replacer.replace(dungeon.replacePlaceholders()));
@@ -152,14 +153,7 @@ public class DungeonManager extends AbstractManager<DungeonPlugin> {
             }
         }
         else {
-            UIUtils.openConfirmation(player, Confirmation.builder()
-                .setIcon(dungeon.getConfig().getIcon()
-                    .localized(Lang.UI_CONFIRMATION_DUNGEON_ENTER_NO_KITS)
-                    .hideAllComponents()
-                    .replacement(replacer -> replacer.replace(dungeon.replacePlaceholders())))
-                .onAccept((viewer, event) -> this.enterInstance(player, dungeon,null))
-                .onReturn((viewer, event) -> plugin.runTask(task -> player.closeInventory()))
-                .build());
+            this.enterInstance(player, dungeon, null, false);
         }
     }
 
